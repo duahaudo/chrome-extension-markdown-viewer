@@ -8,6 +8,13 @@ const id = params.get('id')
 const type = params.get('type')
 const name = params.get('name')
 const title = name || 'Markdown'
+const viewUrl =
+  type === 'doc'
+    ? `https://docs.google.com/document/d/${id}/view#mdv`
+    : type === 'drive'
+      ? `https://drive.google.com/file/d/${id}/view#mdv`
+      : undefined
+const editUrl = type === 'doc' ? `https://docs.google.com/document/d/${id}/edit#mdv` : undefined
 
 async function load() {
   if (type === 'url') {
@@ -60,6 +67,8 @@ export default function App() {
         title={title}
         theme={theme}
         raw={raw}
+        viewUrl={viewUrl}
+        editUrl={editUrl}
         onMenu={() => setOutlineOpen((o) => !o)}
         onTheme={setTheme}
         onToggleRaw={() => setRaw((r) => !r)}

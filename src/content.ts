@@ -86,7 +86,8 @@ if (location.hostname === 'drive.google.com') {
 
 // --- Native viewer / Docs editor opened on an .md file: redirect ---
 const isGoogle = /^(drive|docs)\.google\.com$/.test(location.hostname)
-const m = isGoogle && location.pathname.match(/^\/(file|document)\/d\/([^/]+)/)
+// #mdv = opened from the viewer's Docs buttons: don't bounce back
+const m = isGoogle && location.hash !== '#mdv' && location.pathname.match(/^\/(file|document)\/d\/([^/]+)/)
 if (m) {
   let tries = 0
   const t = setInterval(() => {
