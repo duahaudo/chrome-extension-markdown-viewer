@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Markdown Viewer</title>
+<link rel="stylesheet" href="viewer.css"></head>
+<body>
+<header><button id="menu">☰</button><span id="title"></span>
+<select id="theme" title="Theme"><option value="light">☀️ Light</option><option value="dark">🌙 Dark</option><option value="sepia">📜 Sepia</option><option value="ocean">🌊 Ocean</option><option value="dracula">🧛 Dracula</option><option value="forest">🌲 Forest</option><option value="sunset">🌅 Sunset</option></select>
+<button id="toggle">View raw</button></header>
+<div id="wrap"><nav id="outline"><h4>Outline</h4><ul id="list"></ul></nav>
+<main><article id="content" class="md"></article><pre id="raw" hidden></pre></main></div>
+<script src="lib/marked.umd.js"></script><script src="lib/purify.min.js"></script>
+<script src="lib/hljs.js"></script><script src="viewer.js"></script>
+</body></html>

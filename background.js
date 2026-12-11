@@ -1,0 +1,6 @@
+chrome.runtime.onMessage.addListener((m, sender) => {
+  const q = new URLSearchParams({ id: m.id, type: m.type, name: m.name || "" });
+  const url = chrome.runtime.getURL("viewer.html?" + q);
+  if (m.replace && sender.tab) chrome.tabs.update(sender.tab.id, { url });
+  else chrome.tabs.create({ url, index: sender.tab ? sender.tab.index + 1 : undefined });
+});
