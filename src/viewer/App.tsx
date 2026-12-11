@@ -10,6 +10,11 @@ const name = params.get('name')
 const title = name || 'Markdown'
 
 async function load() {
+  if (type === 'url') {
+    const t = (await chrome.storage.session.get(id!))[id!]
+    if (typeof t === 'string') return t
+    throw new Error('File content expired. Reopen the original .md URL.')
+  }
   const urls = [
     `https://drive.google.com/uc?export=download&id=${id}`,
     `https://docs.google.com/document/d/${id}/export?format=md`,

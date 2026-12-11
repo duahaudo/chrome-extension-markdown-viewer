@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Markdown Viewer for Google Drive",
-  "version": "1.0.0",
-  "description": "Open .md files from Google Drive/Docs in a markdown viewer with outline and raw toggle.",
-  "permissions": [],
+  "name": "Markdown Viewer",
+  "version": "1.1.0",
+  "description": "Open .md files (any URL, local files, Google Drive/Docs) in a markdown viewer with outline and raw toggle.",
+  "permissions": ["storage"],
   "host_permissions": [
     "https://drive.google.com/*",
     "https://docs.google.com/*",
@@ -12,7 +12,16 @@
   ],
   "background": { "service_worker": "background.js" },
   "content_scripts": [{
-    "matches": ["https://drive.google.com/*", "https://docs.google.com/*"],
+    "matches": [
+      "https://drive.google.com/*",
+      "https://docs.google.com/*",
+      "*://*/*.md",
+      "*://*/*.md?*",
+      "*://*/*.markdown",
+      "*://*/*.markdown?*",
+      "file:///*.md",
+      "file:///*.markdown"
+    ],
     "js": ["content.js"],
     "run_at": "document_idle"
   }]

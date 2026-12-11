@@ -1,13 +1,20 @@
 import type { OpenMessage } from './shared'
 
 const MD = /\.(md|markdown)$/i
-const open = (id: string, name: string, type: OpenMessage['type'], replace?: boolean) => {
+const open = (
+  id: string,
+  name: string,
+  type: OpenMessage['type'],
+  replace?: boolean,
+  text?: string,
+) => {
   try {
     const msg: OpenMessage = {
       id,
       name,
       type,
       replace,
+      text,
     }
     chrome.runtime.sendMessage(msg).catch(() => {})
   } catch (e) {
@@ -78,7 +85,8 @@ if (location.hostname === 'drive.google.com') {
 }
 
 // --- Native viewer / Docs editor opened on an .md file: redirect ---
-const m = location.pathname.match(/^\/(file|document)\/d\/([^/]+)/)
+const isGoogle = /^(drive|docs)\.google\.com$/.test(location.hostname)
+const m = isGoogle && location.pathname.match(/^\/(file|document)\/d\/([^/]+)/)
 if (m) {
   let tries = 0
   const t = setInterval(() => {
@@ -88,4 +96,16 @@ if (m) {
       open(m[2], name, m[1] === 'file' ? 'drive' : 'doc', true)
     } else if (++tries > 10) clearInterval(t)
   }, 400)
+}
+
+// --- Any other .md URL (http/https/file) served as plain text: hand the text to the viewer ---
+// HTML pages (e.g. GitHub blob view) are left alone
+if (
+  !isGoogle &&
+  MD.test(location.pathname) &&
+  document.contentType.startsWith('text/') &&
+  document.contentType !== 'text/html'
+) {
+  const name = decodeURIComponent(location.pathname.split('/').pop()!)
+  open(location.href, name, 'url', true, document.body.textContent ?? '')
 }
