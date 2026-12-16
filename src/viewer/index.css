@@ -226,7 +226,10 @@ body {
   border-spacing: 0;
   border: 1px solid var(--line);
   border-radius: 10px;
-  overflow: hidden;
+  /* tables ignore overflow; block display lets wide tables scroll instead of spilling out */
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
 }
 .md th,
 .md td {
