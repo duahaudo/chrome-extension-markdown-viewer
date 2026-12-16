@@ -26,6 +26,12 @@ function render(md: string) {
   t.content
     .querySelectorAll('li > input[type=checkbox]')
     .forEach((c) => c.parentElement!.classList.add('task'))
+  t.content.querySelectorAll('table').forEach((tb) => {
+    const w = document.createElement('div')
+    w.className = 'table-wrap'
+    tb.replaceWith(w)
+    w.append(tb)
+  })
   t.content
     .querySelectorAll<HTMLAnchorElement>('a[href^=http]')
     .forEach((a) => (a.target = '_blank'))

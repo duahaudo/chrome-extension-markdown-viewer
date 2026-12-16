@@ -221,15 +221,15 @@ body {
   color: var(--fg);
   padding: 0;
 }
+.md .table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-x: auto;
+}
 .md table {
   border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  /* tables ignore overflow; block display lets wide tables scroll instead of spilling out */
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
+  width: 100%;
 }
 .md th,
 .md td {
