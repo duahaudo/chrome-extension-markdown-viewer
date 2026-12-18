@@ -78,7 +78,35 @@ if (location.hostname === 'drive.google.com') {
       return
     }
     const b = r.row.getBoundingClientRect()
-    btn.style.left = Math.max(b.left + b.width * 0.45, 0) + 'px'
+    const inRow = (n: Element) => {
+      const x = n.getBoundingClientRect()
+      return x.width > 0 && x.top >= b.top - 1 && x.bottom <= b.bottom + 1
+    }
+    const nameEl = [...r.row.querySelectorAll<HTMLElement>('*')].find(
+      (n) => !n.children.length && n.textContent?.trim() === r.name && inRow(n),
+    )
+    let right = b.left + b.width * 0.45
+    if (nameEl) {
+      const range = document.createRange()
+      range.selectNodeContents(nameEl)
+      const tr = range.getBoundingClientRect()
+      right = tr.right
+      // chain of small icons (e.g. shared) trailing the name
+      const icons = [...r.row.querySelectorAll<HTMLElement>('*')]
+        .map((n) => n.getBoundingClientRect())
+        .filter(
+          (x) =>
+            x.width &&
+            x.width < 40 &&
+            x.height < 40 &&
+            x.left >= right - 4 &&
+            x.top < tr.bottom &&
+            x.bottom > tr.top,
+        )
+        .sort((a, c) => a.left - c.left)
+      for (const x of icons) if (x.left - right < 24) right = Math.max(right, x.right)
+    }
+    btn.style.left = right + 8 + 'px'
     btn.style.top = b.top + b.height / 2 - 11 + 'px'
     btn.style.display = 'block'
   })
@@ -87,7 +115,8 @@ if (location.hostname === 'drive.google.com') {
 // --- Native viewer / Docs editor opened on an .md file: redirect ---
 const isGoogle = /^(drive|docs)\.google\.com$/.test(location.hostname)
 // #mdv = opened from the viewer's Docs buttons: don't bounce back
-const m = isGoogle && location.hash !== '#mdv' && location.pathname.match(/^\/(file|document)\/d\/([^/]+)/)
+const m =
+  isGoogle && location.hash !== '#mdv' && location.pathname.match(/^\/(file|document)\/d\/([^/]+)/)
 if (m) {
   let tries = 0
   const t = setInterval(() => {
